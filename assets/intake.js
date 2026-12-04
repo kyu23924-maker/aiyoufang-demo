@@ -221,7 +221,7 @@ function candidateDetail(item) {
     <header class="page-heading detail-heading">
       <div class="title-group"><a class="back-link" href="#intake/candidates" aria-label="返回候选房产">${icon('arrow-left')}</a>
       <div><h1>${item.name}</h1><p>${number(item.id)} · Excel 第 ${number(item.line)} 行</p></div></div>
-      ${candidateStatus(item)}
+      <div class="heading-actions">${candidateStatus(item)}${demoLink('assets/' + (record.decision?.propertyId || item.id), '查看总台账登记')}</div>
     </header>
     <section class="surface detail-summary intake-summary" aria-label="候选房产信息">
       <div class="fact-strip"><div><span>所属主体</span><strong>${item.org}</strong></div>

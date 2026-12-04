@@ -109,6 +109,7 @@ function renderTaxTrail(mode, caseId, stepNumber) {
       <ol class="case-steps">${points}</ol>
       ${demoFacts([['示例事实', demoEsc(item.sample)], ['涉及税种', demoEsc(item.taxes)]])}</section>` +
     demoPanel(demoEsc(step.action), `<p class="case-step-note">${demoEsc(step.note)}</p>`) +
+    caseAssetPanel(item, index) +
     step.tables.map(taxTraceTable).join('') +
     `<div class="case-actions heading-actions">${previous}${next}${mode === 'export' ? scenarioCSV(item) : ''}</div>`;
 }

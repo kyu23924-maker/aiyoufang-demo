@@ -38,6 +38,7 @@ function ledger() {
       <div class="heading-actions"><span class="period">${icon('calendar-days')}${number(year)}</span>
         <a class="btn btn-secondary" href="#intake/import">${icon('upload')}导入房产</a>
         <a class="btn btn-secondary" href="#export/ledger">${icon('download')}导出</a>
+        <a class="btn btn-secondary" href="#assets">房产与土地总台账</a>
         <a class="btn btn-secondary" href="#tax-cases">税种计算示例</a></div>
     </header>
     <div id="summary"></div>
@@ -131,6 +132,7 @@ function detail(p, tab) {
         <a class="btn btn-secondary" href="#events/${p.id}">${icon('history')}原值变更</a>
         <a class="btn btn-primary" href="#calculate/${p.id}">${icon('calculator')}两税测算</a>
         <a class="btn btn-secondary" href="#tax-cases/by/property">查看相关示例</a>
+        <a class="btn btn-secondary" href="#assets/${p.id}">查看总台账登记</a>
       </div>
     </header>
     <section class="surface detail-summary" aria-label="房产概况">

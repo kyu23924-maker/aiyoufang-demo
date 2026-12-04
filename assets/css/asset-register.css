@@ -1,0 +1,13 @@
+.asset-register-tabs { margin-top: 0; }
+.asset-register-panel .query-panel { padding-inline: 0; }
+.asset-register-count { margin-bottom: 12px; }
+.asset-register-table table { min-width: 790px; }
+.asset-register-table td:first-child { min-width: 150px; }
+.asset-register-table td:last-child { white-space: nowrap; }
+.asset-register-table tr[hidden], .asset-register-table[hidden] { display: none; }
+.asset-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.asset-detail-tags { margin: 0 0 12px; }
+.asset-case-list { border: 1px solid var(--divider-dark); border-radius: var(--radius-lg); }
+.asset-case-entry { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-8); padding: 12px; }
+.asset-case-entry + .asset-case-entry { border-top: 1px solid var(--divider-light); }
+.asset-case-entry .record-link { overflow-wrap: anywhere; }

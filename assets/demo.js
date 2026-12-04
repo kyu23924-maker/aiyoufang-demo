@@ -17,7 +17,7 @@ try {
 
 const navigation = {
   enterprise: [
-    ['房产管理', [['ledger', '应税房产台账', 'list-tree'], ['intake/import', '房产数据接入', 'file-input']]],
+    ['房产管理', [['assets', '房产与土地总台账', 'list-tree'], ['ledger', '应税房产台账', 'building-2'], ['intake/import', '房产数据接入', 'file-input']]],
     ['税额与经营', [['tax-cases', '税种计算示例', 'route'], ['calculate', '两税测算', 'calculator'], ['budget', '滚动预算', 'calendar-days'], ['leases', '租赁价格与风险', 'scale'], ['scenario', '经营方案', 'git-compare-arrows']]],
     ['风险与结果', [['risks', '风险与复核', 'shield-check'], ['versions', '计算版本与重算', 'history'], ['export', '导出', 'download']]],
     ['政策与优惠', [['policy', '政策时效与影响', 'library-big'], ['package', '地方政策包', 'files'], ['relief', '行业优惠', 'badge-check']]],
@@ -71,6 +71,7 @@ function renderDemo(mode, id, tab) {
     }
   }
   window.TobFilters.refresh(main);
+  view.afterRender?.();
 }
 
 function commitDemo() {
