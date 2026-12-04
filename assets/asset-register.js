@@ -10,7 +10,9 @@ const assetRegisterViews = {
 const assetLink = (asset, label = asset.name, fromCase) =>
   `<a class="record-link" href="#assets/${asset.id}${fromCase ? '/' + fromCase : ''}">${demoEsc(label)}</a>`;
 const assetScopeTag = asset => tag(assetScopes[asset.status].label, assetScopes[asset.status].tone);
-const assetLabelTags = asset => (asset.labels || []).map(label => tag(demoEsc(label), 'info')).join('');
+const assetLabelTags = (asset, showScope = false) => (asset.labels || [])
+  .filter(label => showScope || label !== assetScopes[asset.status].label)
+  .map(label => tag(demoEsc(label), 'info')).join('');
 const assetResult = asset => demoEsc(asset.result || '见场景明细');
 
 function businessRegisterAssets() {
@@ -90,7 +92,7 @@ function renderAssetRegister(view, key) {
     assetRegisterTabs(tab, all) +
     `<section class="surface panel asset-register-panel" aria-label="资产记录">
       ${linkedCase ? `<div class="panel-heading"><div><h2>${demoEsc(linkedCase.name)}</h2><p>场景 ${linkedCase.id} 的关联资产</p></div><div class="heading-actions">${demoLink(taxCaseRoute(linkedCase), '返回该场景')}${demoLink('assets', '查看全部资产')}</div></div>` : ''}
-      <form id="asset-register-filter" data-focus="${focused?.id || ''}" data-query-panel>
+      <form class="query-panel" id="asset-register-filter" data-focus="${focused?.id || ''}" data-query-panel>
         <div class="query-fields">
           <label class="query-field"><span class="query-label">资产</span><input class="control" name="keyword" placeholder="搜索名称、编号或场景"></label>
           ${select('scope', '登记状态', '全部状态', [...new Set(records.map(asset => assetScopes[asset.status].label))])}
@@ -143,7 +145,7 @@ function renderRegisterDetail(id, fromCase) {
     [demoEsc(label), typeof value === 'number' ? demoNum(value.toLocaleString('zh-CN')) : demoEsc(value)])];
   const evidence = asset.evidence ? `<ul class="evidence-checks">${asset.evidence.map(item => `<li>${demoEsc(item)}</li>`).join('')}</ul>` : '';
   return demoHeader(demoEsc(asset.name), asset.status === 'proxy' ? '第三方房产的代缴记录' : '查看资产登记、税额状态和来源。', actions, ['assets', assetRegisterTitle]) +
-    (asset.labels?.length ? `<div class="asset-detail-tags asset-tags">${assetLabelTags(asset)}</div>` : '') +
+    (asset.labels?.length ? `<div class="asset-detail-tags asset-tags">${assetLabelTags(asset, true)}</div>` : '') +
     demoPanel('资产登记', demoFacts(facts) + (asset.note ? demoNote(demoEsc(asset.note)) : '')) +
     demoPanel('计税信息', demoFacts(inputs)) +
     (evidence ? demoPanel('登记与代缴依据（示例）', evidence) : '') +

@@ -3,7 +3,7 @@
 const assetScopes = {
   confirmed: { label: '已确认应税', tone: 'success', tax: true },
   exempt: { label: '应税且免税', tone: 'success', tax: true },
-  proxy: { label: '代缴单列', tone: 'info', tax: false },
+  proxy: { label: '代缴', tone: 'info', tax: false },
   excluded: { label: '不应税', tone: 'neutral', tax: false },
   review: { label: '需复核', tone: 'warning', tax: false },
   pending: { label: '待确认', tone: 'warning', tax: false },
