@@ -1,0 +1,27 @@
+.case-directory form { border-bottom: 1px solid var(--divider-light); padding-bottom: var(--space-16); }
+.case-search-summary { margin: var(--space-16) 0; }
+.case-group + .case-group { margin-top: var(--space-24); }
+.case-group h2 { margin-bottom: var(--space-8); }
+.tax-case-list table { min-width: 780px; }
+.tax-case-list td:last-child { white-space: nowrap; }
+.case-trail { margin-bottom: var(--space-16); }
+.case-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-16);
+  padding: 0;
+}
+.case-steps a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 6px var(--space-8);
+  color: var(--text-secondary);
+  border: 1px solid var(--divider-dark);
+  border-radius: var(--radius-lg);
+}
+.case-steps .current a { background: var(--brand-bg); color: var(--brand-pressed); border-color: var(--brand-light); }
+.case-step-note { color: var(--text-secondary); }
+.case-actions { margin-top: var(--space-16); }

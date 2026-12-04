@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>应税房产台账 · 艾优房</title>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/themes/ocean.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/query.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/ledger.css?v=20261203c">
+  <link rel="stylesheet" href="assets/css/intake.css?v=20261203c">
+  <link rel="stylesheet" href="assets/css/demo.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/tax-cases.css?v=20261204a">
+  <script defer src="assets/vendor/lucide.min.js?v=20261203a"></script>
+  <script defer src="assets/query.js?v=20261203a"></script>
+  <script defer src="assets/properties.js?v=20261203a"></script>
+  <script defer src="assets/intake.js?v=20261203c"></script>
+  <script defer src="assets/demo.js?v=20261204b"></script>
+  <script defer src="assets/demo-finance.js?v=20261203b"></script>
+  <script defer src="assets/demo-operations.js?v=20261203c"></script>
+  <script defer src="assets/demo-policies.js?v=20261203b"></script>
+  <script defer src="assets/tax-cases.js?v=20261204a"></script>
+  <script defer src="assets/tax-walkthrough.js?v=20261204b"></script>
+  <script defer src="assets/ledger.js?v=20261204b"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#ledger"><i data-lucide="building-2"></i><span>艾优房</span></a>
+    <label class="mobile-navigation"><span class="sr-only">页面导航</span><select class="control" id="demo-route-picker"></select></label>
+    <div class="top-context">
+      <span class="draft-label">原型 · 示例数据</span>
+      <label class="context-control"><span class="sr-only">选择演示工作区</span><select class="control" id="demo-context">
+        <option value="enterprise">企业端</option><option value="platform">平台端</option>
+      </select></label>
+    </div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <nav class="side-nav" aria-label="业务导航"></nav>
+      <button class="side-toggle" type="button" aria-label="收起侧边栏" aria-expanded="true"><i data-lucide="panel-left-close"></i><span>收起侧边栏</span></button>
+    </aside>
+    <main id="main"></main>
+  </div>
+  <dialog id="viewer" aria-labelledby="viewer-title"></dialog>
+  <div id="demo-message" role="status" hidden></div>
+</body>
+</html>
